@@ -1,354 +1,163 @@
-\# ⚖️ LegalPro – Legal Case Management System
+ <div align="center">
 
+# ⚖️ LegalPro
 
+### LEGAL CASE MANAGEMENT SYSTEM
 
-A Django-based web application designed to simplify legal case management and organize day-to-day law office operations.
+A Django-powered platform for organizing and managing legal operations.
 
+**Python · Django · HTML · CSS · JavaScript · SQLite**
 
+[View Repository](https://github.com/nandita1906/LegalPro-Case-Management)
 
-LegalPro aims to provide a centralized workspace for managing legal cases, clients, advocates, case documents, billing information, and reports.
+</div>
 
+---
 
+## 📌 About The Project
 
-<p align="center">
+**LegalPro** is a web-based Legal Case Management System developed to simplify legal office operations.
 
-&#x20; <strong>Built with Python · Django · HTML · CSS · JavaScript · SQLite</strong>
+The project aims to provide a centralized platform for managing legal cases, clients, advocates, documents, billing and other legal activities.
 
-</p>
+## ✨ Modules & Features
 
+| Module | Functionality |
+|:---|:---|
+| **Dashboard** | Central workspace for legal operations |
+| **Case Management** | Case registration, listing, search and case details |
+| **Client Management** | Client records and information |
+| **Advocate Management** | Advocate profiles and details |
+| **Documents** | Case document management |
+| **Billing & Invoices** | Invoice records and charge calculations |
+| **Reports** | Reporting module |
+| **Accounts** | User account management |
 
+## 🛠️ Technology Stack
 
-\---
+| Technology | Purpose |
+|:---|:---|
+| Python | Backend programming |
+| Django | Web application framework |
+| HTML5 | Page structure |
+| CSS3 | User interface and styling |
+| JavaScript | Frontend interactions |
+| SQLite | Database |
+| Git & GitHub | Version control |
 
-
-
-\## 📌 Project Overview
-
-
-
-Managing legal cases involves maintaining client records, assigning advocates, tracking case progress, organizing documents, and handling billing.
-
-
-
-LegalPro is being developed to bring these operations together in one web-based platform with a clean and user-friendly interface.
-
-
-
-\## ✨ Modules \& Features
-
-
-
-| Module | Description |
-
-|---|---|
-
-| Dashboard | Central workspace for case-management information |
-
-| Case Management | Case registration, case details, search and status tracking |
-
-| Client Management | Client information and records |
-
-| Advocate Management | Advocate profiles and information |
-
-| Documents | Case-related document management |
-
-| Billing \& Invoices | Invoice information and charge calculations |
-
-| Reports | Reporting module |
-
-| Accounts | Authentication and account management |
-
-
-
-\### Current Implementation
-
-
-
-\- Custom multi-step case registration interface
-
-\- Client and advocate selection from database records
-
-\- Django models for cases, clients, advocates and invoices
-
-\- Case listing interface with search and status filters
-
-\- Case detail page
-
-\- Invoice calculation logic
-
-\- Initial Django project and application structure
-
-
-
-\*\*Development status:\*\* Work in progress. End-to-end testing and completion of individual module workflows are ongoing.
-
-
-
-\## 🛠️ Technology Stack
-
-
-
-\*\*Backend\*\*
-
-\- Python
-
-\- Django
-
-
-
-\*\*Frontend\*\*
-
-\- HTML5
-
-\- CSS3
-
-\- JavaScript
-
-
-
-\*\*Database\*\*
-
-\- SQLite
-
-
-
-\*\*Version Control\*\*
-
-\- Git and GitHub
-
-
-
-\## 📂 Project Structure
-
-
+## 📂 Project Structure
 
 ```text
-
 LegalPro-Case-Management/
-
 │
-
-├── accounts/          # User accounts
-
-├── advocates/         # Advocate management
-
-├── billing/           # Billing and invoices
-
-├── cases/             # Case management
-
-├── clients/           # Client management
-
-├── config/            # Django project settings
-
-├── dashboard/         # Dashboard module
-
-├── documents/         # Document management
-
-├── reports/           # Reports module
-
-│
-
+├── accounts/
+├── advocates/
+├── billing/
+├── cases/
+├── clients/
+├── config/
+├── dashboard/
+├── documents/
+├── reports/
 ├── static/
-
-│   ├── css/
-
-│   └── js/
-
-│
-
 ├── templates/
-
-│   └── cases/
-
-│
-
 ├── manage.py
-
-├── index.html
-
-├── style.css
-
-├── script.js
-
 ├── requirements.txt
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+## 🚀 Installation & Setup
 
-
-\## ⚙️ Installation \& Setup
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
 git clone https://github.com/nandita1906/LegalPro-Case-Management.git
-
 cd LegalPro-Case-Management
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
-
-\*\*Windows:\*\*
-
-
+### 2. Create a virtual environment
 
 ```powershell
-
 python -m venv venv
-
 ```
 
-
-
-Activate it:
-
-
+### 3. Activate the environment
 
 ```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
+.\venv\Scripts\Activate.ps1
 ```
 
-
-
-\### 3. Install dependencies
-
-
+### 4. Install dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-
-
-\### 4. Apply database migrations
-
-
+### 5. Apply migrations
 
 ```bash
-
 python manage.py migrate
-
 ```
 
-
-
-\### 5. Create an administrator account
-
-
+### 6. Create administrator account
 
 ```bash
-
 python manage.py createsuperuser
-
 ```
 
-
-
-\### 6. Start the development server
-
-
+### 7. Run the application
 
 ```bash
-
 python manage.py runserver
-
 ```
 
+Open in your browser:
 
+- Application: http://127.0.0.1:8000/
+- Case Registration: http://127.0.0.1:8000/cases/new/
+- Admin Panel: http://127.0.0.1:8000/admin/
 
-Open the application:
+## 📊 Current Development Status
 
+- Multi-step case registration interface
+- Client and advocate database integration
+- Case, client, advocate and invoice models
+- Case listing and detail interfaces
+- Case search and status filtering
+- Invoice calculation logic
 
+**Project status:** Work in progress. Individual workflows are being tested and enhanced.
 
-\- Application: http://127.0.0.1:8000/
+## 🔮 Future Enhancements
 
-\- Case Registration: http://127.0.0.1:8000/cases/new/
+- Complete CRUD operations across management modules
+- Case editing and advanced tracking
+- Document upload and download
+- Complete billing workflows
+- Dashboard analytics and reports
+- Improved authentication and access control
+- Automated testing and deployment
 
-\- Admin Panel: http://127.0.0.1:8000/admin/
+## 🔐 Security
 
+- Secret keys and credentials should not be committed.
+- Local databases and virtual environments are excluded from version control.
+- Production deployment requires additional security configuration.
 
+## 👩‍💻 Developer
 
-\## 🔐 Security Notes
+**Nandita Roy**
 
+- GitHub: [@nandita1906](https://github.com/nandita1906)
+- Repository: [LegalPro Case Management](https://github.com/nandita1906/LegalPro-Case-Management)
 
+---
 
-\- Do not upload secret keys, passwords, environment files, or local database files.
+<div align="center">
 
-\- Keep sensitive configuration outside version control.
+**LegalPro — Organizing Legal Work, One Case at a Time.**
 
-\- Use environment-specific settings before deployment.
+*Developed as an internship project.*
 
-\- This project is currently intended for development and demonstration, not production deployment.
-
-
-
-\## 🚀 Future Improvements
-
-
-
-\- Complete CRUD workflows for clients and advocates
-
-\- Complete case editing and status management
-
-\- End-to-end invoice and billing verification
-
-\- Document upload and download workflows
-
-\- Dashboard statistics and reports
-
-\- Improved authentication and authorization
-
-\- Responsive UI improvements
-
-\- Automated testing and deployment
-
-
-
-\## 👩‍💻 Developer
-
-
-
-\*\*Nandita Roy\*\*
-
-
-
-\- GitHub: \[@nandita1906](https://github.com/nandita1906)
-
-\- Project: \[LegalPro – Case Management System](https://github.com/nandita1906/LegalPro-Case-Management)
-
-
-
-\---
-
-
-
-<p align="center">
-
-&#x20; <strong>LegalPro – Organizing Legal Work, One Case at a Time.</strong>
-
-</p>
-
-
-
-\*Developed as an internship project.\*
-
-
-
+</div>
