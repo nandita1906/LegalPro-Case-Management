@@ -1,0 +1,96 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Cases | LegalPro</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; color: #172033; }
+        .wrap { max-width: 1200px; margin: 35px auto; padding: 20px; }
+        .top, .stats, .filters, .case-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+        .top { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+        h1 { margin:0 0 6px; } .muted { color:#778096; }
+        .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+        .stat { padding:15px; background:#f5f6fc; border-radius:9px; }
+        .stat strong { display:block; font-size:25px; margin-top:8px; }
+        input, select { padding:12px; border:1px solid #dce0e9; border-radius:7px; }
+        .filters { display:flex; gap:10px; flex-wrap:wrap; }
+        .btn { display:inline-block; padding:11px 16px; border:0; border-radius:7px; background:#6255d9; color:white; text-decoration:none; cursor:pointer; }
+        .btn-light { background:#edf0f7; color:#202940; }
+        .case-card { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+        .case-card h3 { margin:0 0 8px; }
+        .actions { display:flex; gap:8px; flex-wrap:wrap; }
+        .status { padding:5px 10px; border-radius:20px; background:#e5f7ed; color:#16834b; font-size:12px; }
+        .disposed { background:#f0eaff; color:#6848b8; }
+        .pagination { display:flex; gap:12px; justify-content:center; padding:20px; }
+        @media(max-width:650px) { .stats { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top">
+        <div>
+            <p class="muted">LEGALPRO / CASE MANAGEMENT</p>
+            <h1>All Cases</h1>
+            <p class="muted">Manage and track all registered legal cases.</p>
+        </div>
+        <a class="btn" href="{% url 'case_create' %}">+ New Case</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat">Total Cases<strong>{{ total_cases }}</strong></div>
+        <div class="stat">Ongoing Cases<strong>{{ ongoing_count }}</strong></div>
+        <div class="stat">Disposed Cases<strong>{{ disposed_count }}</strong></div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="case-card">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form class="filters" method="get">
+        <input type="search" name="q" value="{{ search }}" placeholder="Search case, client or advocate..." style="flex:1;min-width:220px">
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="Ongoing" {% if selected_status == "Ongoing" %}selected{% endif %}>Ongoing</option>
+            <option value="Disposed" {% if selected_status == "Disposed" %}selected{% endif %}>Disposed</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+        <a class="btn btn-light" href="{% url 'case_list' %}">Clear</a>
+    </form>
+
+    {% for case in page_obj %}
+        <div class="case-card">
+            <div>
+                <h3>{{ case.case_number }}/{{ case.case_year }}</h3>
+                <div class="muted">{{ case.case_type }}{% if case.case_sub_type %} - {{ case.case_sub_type }}{% endif %}</div>
+                <p>Client: {{ case.client.name }} | Advocate: {{ case.advocate.name }}</p>
+                <p class="muted">{{ case.complainant }} vs {{ case.opposite_party }}</p>
+                <span class="status {% if case.status == 'Disposed' %}disposed{% endif %}">{{ case.status }}</span>
+            </div>
+            <div class="actions">
+                <a class="btn" href="{% url 'case_detail' case.pk %}">View Details</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="case-card">No cases found. Register your first case using New Case.</div>
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?q={{ search|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?q={{ search|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalPro | Smart Case Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div>
+                <h2>LegalPro<span>.</span></h2>
+                <small>LEGAL OPERATIONS</small>
+            </div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="#"><i class="fa-solid fa-folder-open"></i> All Cases <span class="nav-count">24</span></a>
+            <a href="#"><i class="fa-solid fa-spinner"></i> Ongoing Cases</a>
+            <a href="#"><i class="fa-solid fa-circle-check"></i> Disposed Cases</a>
+            <a href="#" class="active"><i class="fa-solid fa-plus"></i> New Case</a>
+        </nav>
+
+        <div class="workspace-label">MANAGEMENT</div>
+
+        <nav class="side-nav">
+            <a href="#"><i class="fa-solid fa-users"></i> Clients</a>
+            <a href="#"><i class="fa-solid fa-user-tie"></i> Advocates</a>
+            <a href="#"><i class="fa-solid fa-file-lines"></i> Documents</a>
+            <a href="#"><i class="fa-solid fa-receipt"></i> Invoices & Billing</a>
+            <a href="#"><i class="fa-solid fa-chart-line"></i> Reports</a>
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-help">
+            <div class="help-icon"><i class="fa-regular fa-circle-question"></i></div>
+            <h4>Need assistance?</h4>
+            <p>Our support team is here to help.</p>
+            <a href="mailto:support@legalpro.example">Contact Support <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="avatar">CA</div>
+            <div>
+                <strong>Cyberonics India</strong>
+                <small>Administrator</small>
+            </div>
+            <i class="fa-solid fa-ellipsis"></i>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Case Management</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong>New Case</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </div>
+                <button class="notification-btn" type="button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+                <div class="top-avatar">CA</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE INTRO -->
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> CASE MANAGEMENT / REGISTRATION</div>
+                    <h1>Create New Case</h1>
+                    <p>Register a legal matter, organize your team and generate billing in one seamless workspace.</p>
+                </div>
+                <button type="button" class="outline-btn" id="backBtn">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Cases
+                </button>
+            </div>
+
+            <!-- TOP SUMMARY -->
+            <div class="overview-strip">
+                <div class="overview-item">
+                    <span class="overview-icon purple"><i class="fa-solid fa-file-circle-plus"></i></span>
+                    <div><small>CASE STATUS</small><strong>New Registration</strong></div>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-icon blue"><i class="fa-regular fa-calendar"></i></span>
+                    <div><small>REGISTRATION DATE</small><strong id="registrationDate">28 Nov 2026</strong></div>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-icon teal"><i class="fa-solid fa-building"></i></span>
+                    <div><small>WORKSPACE</small><strong>Cyberonics India</strong></div>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-icon orange"><i class="fa-solid fa-wallet"></i></span>
+                    <div><small>BILLING MODE</small><strong>Auto Billing</strong></div>
+                </div>
+                <button type="button" class="reset-top" id="resetTop">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+            </div>
+
+            <!-- REGISTRATION LAYOUT -->
+            <div class="registration-layout">
+
+                <div class="form-workspace">
+
+                    <!-- STEP NAVIGATION -->
+                    <div class="step-card">
+                        <div class="step-heading">
+                            <div>
+                                <span class="section-kicker">YOUR WORKFLOW</span>
+                                <h3>Case Registration</h3>
+                                <p>Complete each stage to create your case record.</p>
+                            </div>
+                            <span class="step-counter" id="stepCounter">01 <span>/ 03</span></span>
+                        </div>
+
+                        <div class="steps">
+                            <button type="button" class="step active" data-step="1">
+                                <span class="step-number"><i class="fa-solid fa-pen"></i></span>
+                                <span><strong>Case Details</strong><small>Basic information</small></span>
+                            </button>
+                            <div class="step-line"></div>
+                            <button type="button" class="step" data-step="2">
+                                <span class="step-number">02</span>
+                                <span><strong>Allocation</strong><small>Team & management</small></span>
+                            </button>
+                            <div class="step-line"></div>
+                            <button type="button" class="step" data-step="3">
+                                <span class="step-number">03</span>
+                                <span><strong>Billing</strong><small>Fees & charges</small></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="caseForm">
+
+                        <!-- STEP 1 -->
+                        <section class="form-panel active" data-panel="1">
+                            <div class="panel-heading">
+                                <div class="panel-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                                <div>
+                                    <span class="section-kicker">01 / CASE DETAILS</span>
+                                    <h2>Tell us about the case</h2>
+                                    <p>Start with the legal matter's essential information.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Parties & Classification</h4>
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label>Client <em>*</em></label>
+                                        <select name="client" required>
+                                            <option value="">Select client</option>
+                                            <option>Cyberonics India</option>
+                                            <option>ABC Technologies</option>
+                                            <option>Global Insurance Ltd.</option>
+                                            <option>Other Client</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field">
+                                        <label>Case Type <em>*</em></label>
+                                        <select id="caseType" name="caseType" required>
+                                            <option value="">Select case type</option>
+                                            <option value="Civil">Civil</option>
+                                            <option value="Criminal">Criminal</option>
+                                            <option value="Consumer">Consumer</option>
+                                            <option value="Corporate">Corporate</option>
+                                            <option value="Labour">Labour</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field">
+                                        <label>Case Sub Type</label>
+                                        <select id="caseSubType" name="caseSubType" disabled>
+                                            <option value="">First select case type</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field">
+                                        <label>Case Number <em>*</em></label>
+                                        <div class="input-with-suffix">
+                                            <input type="text" name="caseNumber" placeholder="e.g. 75 or MA/75" required>
+                                            <span>/ 2026</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <label>Complainant</label>
+                                        <input type="text" name="complainant" placeholder="Enter complainant name">
+                                    </div>
+
+                                    <div class="field">
+                                        <label>Opposite Party</label>
+                                        <input type="text" name="oppositeParty" placeholder="Enter opposite party name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Jurisdiction & Representation</h4>
+                                <div class="form-grid three-col">
+                                    <div class="field">
+                                        <label>State <em>*</em></label>
+                                        <select name="state" required>
+                                            <option value="">Select state</option>
+                                            <option>Uttarakhand</option>
+                                            <option>Uttar Pradesh</option>
+                                            <option>Delhi</option>
+                                            <option>Maharashtra</option>
+                                            <option>Haryana</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>City</label>
+                                        <input type="text" name="city" placeholder="Enter city">
+                                    </div>
+                                    <div class="field">
+                                        <label>Court / Tribunal <em>*</em></label>
+                                        <select name="court" required>
+                                            <option value="">Select court</option>
+                                            <option>District Court</option>
+                                            <option>High Court</option>
+                                            <option>Supreme Court</option>
+                                            <option>Consumer Forum</option>
+                                            <option>Labour Court</option>
+                                            <option>Other Tribunal</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>Assigned Advocate <em>*</em></label>
+                                        <select name="advocate" required>
+                                            <option value="">Select advocate</option>
+                                            <option>Advocate A</option>
+                                            <option>Advocate B</option>
+                                            <option>Advocate C</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>Case Stage</label>
+                                        <select name="caseStage">
+                                            <option value="">Select stage</option>
+                                            <option>Pre-litigation</option>
+                                            <option>Filing</option>
+                                            <option>Notice</option>
+                                            <option>Evidence</option>
+                                            <option>Arguments</option>
+                                            <option>Judgement</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>Advocate Amount (₹)</label>
+                                        <input type="number" name="advocateAmount" min="0" placeholder="0.00">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Important Dates & Reference</h4>
+                                <div class="form-grid three-col">
+                                    <div class="field">
+                                        <label>Allocated On</label>
+                                        <input type="date" name="allocatedOn" id="allocatedOn">
+                                    </div>
+                                    <div class="field">
+                                        <label>Previous Hearing</label>
+                                        <input type="date" name="previousHearing">
+                                    </div>
+                                    <div class="field">
+                                        <label>Next Hearing</label>
+                                        <input type="date" name="nextHearing">
+                                    </div>
+                                    <div class="field full-width">
+                                        <label>Policy / Other Number</label>
+                                        <input type="text" name="policyNumber" placeholder="e.g. POL-99210-4">
+                                    </div>
+                                    <div class="field full-width">
+                                        <label>Documents Required / Notes</label>
+                                        <textarea name="notes" rows="3" placeholder="Mention required documents or additional case information..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="panel-actions">
+                                <span><i class="fa-solid fa-shield-halved"></i> Your information stays within this workspace.</span>
+                                <button type="button" class="primary-btn next-step">Continue to Allocation <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </section>
+
+                        <!-- STEP 2 -->
+                        <section class="form-panel" data-panel="2">
+                            <div class="panel-heading">
+                                <div class="panel-icon teal-bg"><i class="fa-solid fa-people-arrows-left-right"></i></div>
+                                <div>
+                                    <span class="section-kicker">02 / ALLOCATION</span>
+                                    <h2>Build your case team</h2>
+                                    <p>Assign responsibility and choose how the matter will be managed.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Case Ownership</h4>
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label>Case Amount (₹)</label>
+                                        <div class="input-with-prefix">
+                                            <span>₹</span>
+                                            <input type="number" name="caseAmount" id="caseAmount" min="0" placeholder="0.00">
+                                        </div>
+                                        <small>Enter the estimated case value.</small>
+                                    </div>
+                                    <div class="field">
+                                        <label>Internal Case Manager</label>
+                                        <select name="caseManager">
+                                            <option value="">Select case manager</option>
+                                            <option>Administrator</option>
+                                            <option>Manager A</option>
+                                            <option>Manager B</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Case Strategy</h4>
+                                <div class="choice-block">
+                                    <label>Case To Be</label>
+                                    <div class="choice-group">
+                                        <label class="choice selected">
+                                            <input type="radio" name="caseToBe" value="Contest" checked>
+                                            <span class="choice-icon"><i class="fa-solid fa-gavel"></i></span>
+                                            <span><strong>Contest</strong><small>Proceed with litigation</small></span>
+                                        </label>
+                                        <label class="choice">
+                                            <input type="radio" name="caseToBe" value="Settlement">
+                                            <span class="choice-icon"><i class="fa-solid fa-handshake"></i></span>
+                                            <span><strong>Settlement</strong><small>Resolve through agreement</small></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="choice-block">
+                                    <label>Filing Type</label>
+                                    <div class="choice-group">
+                                        <label class="choice selected">
+                                            <input type="radio" name="filingType" value="Fresh" checked>
+                                            <span class="choice-icon"><i class="fa-solid fa-file-circle-plus"></i></span>
+                                            <span><strong>Fresh</strong><small>Create a new matter</small></span>
+                                        </label>
+                                        <label class="choice">
+                                            <input type="radio" name="filingType" value="Reassign">
+                                            <span class="choice-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                                            <span><strong>Reassign</strong><small>Transfer existing matter</small></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Document & Policy Requirements</h4>
+                                <div class="toggle-list">
+                                    <label class="toggle-row">
+                                        <span class="toggle-icon"><i class="fa-solid fa-file-pdf"></i></span>
+                                        <span class="toggle-copy"><strong>Complaint Copy Required</strong><small>Documents pending from company</small></span>
+                                        <input type="checkbox" name="complaintCopyRequired">
+                                        <span class="switch"></span>
+                                    </label>
+                                    <label class="toggle-row">
+                                        <span class="toggle-icon"><i class="fa-solid fa-id-card"></i></span>
+                                        <span class="toggle-copy"><strong>Policy Number Required</strong><small>Pending from advocate</small></span>
+                                        <input type="checkbox" name="policyNumberRequired">
+                                        <span class="switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="panel-actions">
+                                <button type="button" class="text-btn previous-step"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button type="button" class="primary-btn next-step">Continue to Billing <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </section>
+
+                        <!-- STEP 3 -->
+                        <section class="form-panel" data-panel="3">
+                            <div class="panel-heading">
+                                <div class="panel-icon orange-bg"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                                <div>
+                                    <span class="section-kicker">03 / BILLING</span>
+                                    <h2>Configure case billing</h2>
+                                    <p>Review professional fees and generate the invoice breakdown.</p>
+                                </div>
+                            </div>
+
+                            <div class="invoice-meta">
+                                <div>
+                                    <small>AUTO-GENERATED BILL NUMBER</small>
+                                    <h3 id="billNumber">CYBR/2026/7995</h3>
+                                </div>
+                                <span class="auto-billing"><i class="fa-solid fa-circle-check"></i> Auto billing active</span>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="billing-heading">
+                                    <div><h4>Fee & Charges Breakdown</h4><p>Add charges applicable to this case.</p></div>
+                                    <button type="button" class="outline-btn add-charge-btn" id="addCharge"><i class="fa-solid fa-plus"></i> Add Custom Charge</button>
+                                </div>
+
+                                <div class="charge-table-wrap">
+                                    <table class="charge-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Description</th>
+                                                <th>Charge Type</th>
+                                                <th>Amount (₹)</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="chargeRows">
+                                            <tr>
+                                                <td><strong>Advocate Fee</strong></td>
+                                                <td><span class="charge-tag professional">Professional</span></td>
+                                                <td><input class="charge-amount" type="number" min="0" value="0" data-type="other"></td>
+                                                <td><span class="fixed-row"><i class="fa-solid fa-lock"></i></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Initial Fee</strong></td>
+                                                <td><span class="charge-tag primary-tag">Primary</span></td>
+                                                <td><input class="charge-amount" type="number" min="0" value="0" data-type="initial"></td>
+                                                <td><span class="fixed-row"><i class="fa-solid fa-lock"></i></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Balance Fee</strong></td>
+                                                <td><span class="charge-tag primary-tag">Primary</span></td>
+                                                <td><input class="charge-amount" type="number" min="0" value="0" data-type="balance"></td>
+                                                <td><span class="fixed-row"><i class="fa-solid fa-lock"></i></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Court Fee</strong></td>
+                                                <td><span class="charge-tag official">Official</span></td>
+                                                <td><input class="charge-amount" type="number" min="0" value="0" data-type="other"></td>
+                                                <td><span class="fixed-row"><i class="fa-solid fa-lock"></i></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Clerical Fee</strong></td>
+                                                <td><span class="charge-tag admin-tag">Administrative</span></td>
+                                                <td><input class="charge-amount" type="number" min="0" value="0" data-type="other"></td>
+                                                <td><span class="fixed-row"><i class="fa-solid fa-lock"></i></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Miscellaneous Charges</strong></td>
+                                                <td><span class="charge-tag other-tag">Other</span></td>
+                                                <td><input class="charge-amount" type="number" min="0" value="0" data-type="other"></td>
+                                                <td><span class="fixed-row"><i class="fa-solid fa-lock"></i></span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="table-note"><i class="fa-solid fa-circle-info"></i> Add custom charges for certification, documentation or other expenses.</div>
+                            </div>
+
+                            <div class="billing-summary">
+                                <div class="summary-box">
+                                    <span>Initial Fee</span>
+                                    <strong id="initialTotal">₹0.00</strong>
+                                </div>
+                                <div class="summary-box">
+                                    <span>Balance Fee</span>
+                                    <strong id="balanceTotal">₹0.00</strong>
+                                </div>
+                                <div class="summary-box grand">
+                                    <span>Total Bill Amount</span>
+                                    <strong id="grandTotal">₹0.00</strong>
+                                </div>
+                            </div>
+
+                            <div class="panel-actions">
+                                <button type="button" class="text-btn previous-step"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button type="submit" class="primary-btn save-btn"><i class="fa-solid fa-check"></i> Review & Save Case</button>
+                            </div>
+                        </section>
+
+                    </form>
+                </div>
+
+                <!-- LIVE SUMMARY SIDEBAR -->
+                <aside class="live-sidebar">
+                    <div class="live-card">
+                        <div class="live-card-heading">
+                            <div><span class="live-dot"></span> LIVE OVERVIEW</div>
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </div>
+
+                        <h3>Case Snapshot</h3>
+                        <p class="live-description">Your case details at a glance.</p>
+
+                        <div class="snapshot-number">
+                            <small>CASE REFERENCE</small>
+                            <strong id="snapshotReference">Not assigned yet</strong>
+                        </div>
+
+                        <div class="snapshot-details">
+                            <div><span>Client</span><strong id="snapshotClient">Not selected</strong></div>
+                            <div><span>Case Type</span><strong id="snapshotType">Not selected</strong></div>
+                            <div><span>Advocate</span><strong id="snapshotAdvocate">Not assigned</strong></div>
+                            <div><span>Case Stage</span><strong id="snapshotStage">Not selected</strong></div>
+                        </div>
+
+                        <div class="snapshot-divider"></div>
+
+                        <div class="snapshot-billing">
+                            <span>Estimated Bill</span>
+                            <strong id="snapshotBill">₹0.00</strong>
+                        </div>
+
+                        <div class="snapshot-progress">
+                            <div><span>Completion</span><strong id="completionPercent">0%</strong></div>
+                            <div class="progress-track"><span id="progressBar"></span></div>
+                            <small>Complete the steps to prepare your case.</small>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon"><i class="fa-regular fa-lightbulb"></i></div>
+                        <div>
+                            <strong>Pro tip</strong>
+                            <p>Keep case documents and hearing dates handy for a smoother registration.</p>
+                        </div>
+                    </div>
+
+                    <div class="secure-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Secure workspace<br><small>Private case information</small></span>
+                    </div>
+                </aside>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>© 2026 LegalPro. All rights reserved.</span>
+                <span>Designed for smarter legal operations <i class="fa-solid fa-heart"></i></span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <span class="toast-icon"><i class="fa-solid fa-check"></i></span>
+    <div><strong id="toastTitle">Success</strong><p id="toastMessage">Action completed successfully.</p></div>
+    <button type="button" id="closeToast" aria-label="Close notification"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- SAVE REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal">
+    <div class="review-modal">
+        <button type="button" class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-success-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+        <span class="section-kicker">REGISTRATION REVIEW</span>
+        <h2>Ready to create this case?</h2>
+        <p>Review the information before confirming your registration.</p>
+        <div class="review-details" id="reviewDetails"></div>
+        <div class="modal-actions">
+            <button type="button" class="outline-btn" id="editCase">Go Back & Edit</button>
+            <button type="button" class="primary-btn" id="confirmSave">Confirm Case</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
